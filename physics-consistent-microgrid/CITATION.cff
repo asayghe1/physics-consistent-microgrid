@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying paper."
+title: "Physics-Consistent Safe RL for Cyber-Resilient AC Microgrids"
+version: 0.1.0
+date-released: 2026-05-09
+license: MIT
+repository-code: "https://github.com/<your-org>/physics-consistent-microgrid"
+authors:
+  - family-names: Sayghe
+    given-names: Ali
+    email: sayghea@rcjy.edu.sa
+    affiliation: "Yanbu Industrial College, Royal Commission for Jubail and Yanbu"
+preferred-citation:
+  type: article
+  title: "Physics-Consistent Safe Reinforcement Learning with Risk-Adaptive Stochastic MPC for Cyber-Resilient AC Microgrids"
+  authors:
+    - family-names: Sayghe
+      given-names: Ali
+  journal: "IEEE Transactions on Smart Grid"
+  year: 2026
+  status: in-review

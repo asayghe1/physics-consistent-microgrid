@@ -1,0 +1,57 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Experiment outputs
+runs/
+checkpoints/
+logs/
+*.pt
+*.ckpt
+wandb/
+
+# Data (DO NOT commit licensed data)
+data/
+*.csv
+*.h5
+*.parquet
+!tests/fixtures/*.csv
+
+# Generated plots
+figures/*.pdf
+figures/*.png
+!figures/.gitkeep

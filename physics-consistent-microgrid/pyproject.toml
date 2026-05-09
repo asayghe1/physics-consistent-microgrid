@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcrl-microgrid"
+version = "0.1.0"
+description = "Physics-Consistent Safe RL for Cyber-Resilient AC Microgrids"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Ali Sayghe", email = "sayghea@rcjy.edu.sa"},
+]
+keywords = [
+    "reinforcement learning", "model predictive control", "microgrid",
+    "DistFlow", "control barrier functions", "cyber-physical security",
+    "physics-informed learning", "battery digital twin",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "torch>=2.2",
+    "cvxpy>=1.4",
+    "cvxpylayers>=0.1.6",
+    "osqp>=0.6.5",
+    "gymnasium>=0.29",
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "ipython>=8.0",
+]
+forecast = [
+    "pytorch-forecasting>=1.0",
+    "pytorch-lightning>=2.0",
+]
+
+[project.urls]
+Repository = "https://github.com/<your-org>/physics-consistent-microgrid"
+Issues = "https://github.com/<your-org>/physics-consistent-microgrid/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A"]
+ignore = ["E501"]  # line-length handled by formatter
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+ignore_missing_imports = true

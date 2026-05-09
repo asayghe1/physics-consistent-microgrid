@@ -1,0 +1,42 @@
+# Reduced-scale configuration for `scripts/reproduce_demo.py`.
+# Runs end-to-end in ~5-10 minutes on CPU and verifies the four claims
+# documented in the README.
+
+experiment_name: demo
+seed: 0
+
+env:
+  horizon_steps: 96      # 24 hours at 15-min cadence
+  dt_seconds: 900.0
+  cost_weight: 1.0
+  degradation_weight: 0.5
+  voltage_weight: 0.3
+  violation_penalty: 10.0
+
+smpc:
+  horizon: 4             # short horizon for the demo
+  n_scenarios: 3         # tiny scenario tree
+  tikhonov_eps: 1.0e-6
+  chance_voltage: 0.05
+  chance_current: 0.05
+  chance_soc: 0.05
+
+ppo:
+  total_episodes: 50
+  ppo_epochs: 5
+  minibatch_size: 32
+  lr_policy: 3.0e-4
+  lr_value: 1.0e-3
+  lr_lambda: 1.0e-2
+  lr_mu: 1.0e-2
+  constraint_budget: 0.5
+  physics_target: 0.01
+
+cyber:
+  attack_intensity: 0.5  # delta in units of measurement std
+  attack_start_step: 80
+  cusum_target_far: 1.0e-3
+
+reproducibility:
+  finite_diff_check: true
+  finite_diff_tol: 1.0e-3

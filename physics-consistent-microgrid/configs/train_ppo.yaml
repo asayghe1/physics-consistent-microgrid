@@ -1,0 +1,39 @@
+# Full constrained-PPO training configuration. Approximate runtime:
+# - ~30 minutes CPU on the toy environment
+# - ~48 hours on a single A100 for the full paper experiments
+#   (with real Pecan Street data and a trained TFT)
+
+experiment_name: ppo_train
+seed: 42
+
+env:
+  horizon_steps: 96
+  dt_seconds: 900.0
+  cost_weight: 1.0
+  degradation_weight: 0.5
+  voltage_weight: 0.3
+  violation_penalty: 10.0
+
+smpc:
+  horizon: 24
+  n_scenarios: 20
+  tikhonov_eps: 1.0e-6
+
+ppo:
+  total_episodes: 2000     # set to 200_000 for full-paper run
+  ppo_epochs: 10
+  minibatch_size: 64
+  lr_policy: 3.0e-4
+  lr_value: 1.0e-3
+  lr_lambda: 1.0e-2
+  lr_mu: 1.0e-2
+  clip_eps: 0.2
+  gamma: 0.99
+  gae_lambda: 0.95
+  target_kl: 0.02
+  constraint_budget: 0.5
+  physics_target: 0.01
+
+logging:
+  log_dir: runs/ppo_train
+  checkpoint_every: 100
